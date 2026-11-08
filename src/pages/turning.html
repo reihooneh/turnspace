@@ -1,0 +1,55 @@
+<!--{"title":"Why turns are hard · Turnspace","description":"Turn a wheelchair from a hallway into a side door: see the turn succeed or fail as you change the hall, the door and the chair, and see the configuration space the planner searches.","nav":"turning","script":"turning.js"}-->
+<div class="wrap">
+  <h1>Why turns are hard</h1>
+  <p class="lede muted narrow">The classic problem: a hallway, a door off to the side, and a chair that has to swing round into it. Change the hall, the door and the chair, and watch the turn work or fail. The answers come from the same search the checker uses.</p>
+
+  <div class="explain">
+    <div class="card">
+      <div class="field">
+        <label for="t-chair">Wheelchair</label>
+        <select id="t-chair"></select>
+      </div>
+      <div class="field">
+        <label for="t-hall">Hall width: <span id="t-hall-v"></span></label>
+        <input id="t-hall" type="range" min="0.8" max="1.6" step="0.05" value="1.0">
+      </div>
+      <div class="field">
+        <label for="t-door">Clear door opening: <span id="t-door-v"></span></label>
+        <input id="t-door" type="range" min="0.6" max="1.1" step="0.01" value="0.77">
+      </div>
+      <p class="verdict" id="t-verdict" aria-live="polite">…</p>
+      <p class="note" id="t-why"></p>
+      <p class="note">The chair starts at the bottom of the hall facing up, and has to end up in the room on the left. Green: where its pivot can get to. Blue: where it can turn right round.</p>
+    </div>
+    <div class="figure">
+      <canvas id="t-world" role="img" aria-label="The hallway, the side door and the room, with where the chair can reach and its route"></canvas>
+    </div>
+  </div>
+
+  <section aria-labelledby="cspace">
+    <h2 id="cspace">The space the planner actually searches</h2>
+    <div class="explain">
+      <div class="card">
+        <p>A chair isn't a point, so "can it be here?" depends on which way it faces. For each heading, the planner grows every wall by the shape of the chair turned that way. What's left is where the chair's pivot can be. Turnspace builds one of these maps for each of 16 headings, plus 16 more for the turns in between, and searches all of them at once.</p>
+        <div class="field">
+          <label for="t-heading">Heading: <span id="t-heading-v"></span></label>
+          <input id="t-heading" type="range" min="0" max="31" step="1" value="4">
+        </div>
+        <p class="note">Headings 0 to 15 face a direction; 16 to 31 are the area swept while turning from one heading to the next. Dark: the pivot can't be there. Light: it can.</p>
+      </div>
+      <div class="figure">
+        <canvas id="t-slice" role="img" aria-label="One slice of configuration space: where the chair's pivot can be at this heading"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="chart-title">
+    <h2 id="chart-title">The narrowest door each chair can turn into</h2>
+    <p class="muted narrow">For each hall width, the planner searches for the narrowest clear opening the chair can still swing into (to the nearest centimetre). This takes a few seconds; the lines fill in as they're found.</p>
+    <div class="figure chart-wrap">
+      <svg id="t-chart" viewBox="0 0 720 380" role="img" aria-labelledby="chart-title chart-desc"><desc id="chart-desc">Line chart: hall width across, narrowest door opening up the side, one line for each wheelchair.</desc></svg>
+    </div>
+    <ul class="legend" id="t-legend"></ul>
+    <p class="note" id="t-chart-note"></p>
+  </section>
+</div>

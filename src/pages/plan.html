@@ -1,0 +1,96 @@
+<!--{"title":"Check a home · Turnspace","description":"Pick a home and a wheelchair: Turnspace plans every move and turn, shows where the chair can and can't go, and finds the cheapest set of changes that gets it everywhere that matters.","nav":"plan","script":"plan.js"}-->
+<div class="wrap">
+  <h1>Check a home</h1>
+  <p class="lede muted narrow">Choose a home and a wheelchair. Turnspace tries every position and angle the chair could take, finds the places it can reach today, and works out the cheapest set of changes that gets it to all the others it can reach at all.</p>
+  <div class="tool">
+    <div class="panel">
+      <div class="card">
+        <div class="field">
+          <label for="home">Home</label>
+          <select id="home">
+            <option value="cottage">Weatherboard cottage</option>
+            <option value="apartment">Apartment, level 3</option>
+            <option value="custom" hidden>Your plan</option>
+          </select>
+        </div>
+        <p class="note" id="home-summary"></p>
+        <div class="row">
+          <button class="ghost small" id="load" type="button">Load a plan (JSON)</button>
+          <button class="ghost small" id="save" type="button">Download this plan</button>
+          <input type="file" id="file" accept=".json,application/json" hidden>
+        </div>
+        <p class="error" id="load-error" role="alert" hidden></p>
+      </div>
+
+      <div class="card">
+        <div class="field">
+          <label for="chair">Wheelchair</label>
+          <select id="chair"></select>
+          <p class="note" id="chair-note"></p>
+        </div>
+        <details>
+          <summary>Measurements (metres)</summary>
+          <div class="two mt">
+            <div class="field"><label for="m-length">Length</label><input id="m-length" type="number" min="0.5" max="1.6" step="0.01"></div>
+            <div class="field"><label for="m-width">Width</label><input id="m-width" type="number" min="0.4" max="0.9" step="0.01"></div>
+            <div class="field"><label for="m-pivot">Pivot from the back</label><input id="m-pivot" type="number" min="0" max="1.6" step="0.01"></div>
+            <div class="field"><label for="m-margin">Room for hands, each side</label><input id="m-margin" type="number" min="0" max="0.1" step="0.005"></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="card">
+        <h2 class="h-card">Places that matter</h2>
+        <p class="note" id="today"></p>
+        <ul class="goals" id="goals"></ul>
+      </div>
+
+      <div class="card">
+        <h2 class="h-card">The cheapest plan</h2>
+        <div class="plan-total" id="total">…</div>
+        <p class="note" id="plan-note"></p>
+        <ul class="plan-list" id="plan"></ul>
+      </div>
+
+      <div class="card">
+        <h2 class="h-card">Changes you'd consider</h2>
+        <p class="note">Untick anything you wouldn't do. Prices are typical Australian installed costs, for comparing options, not quotes.</p>
+        <div class="mods" id="mods"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="h-card">Move furniture</h2>
+        <p class="note">Drag furniture on the floor plan, or pick a piece and nudge it 10 cm at a time.</p>
+        <div class="field"><label for="piece">Piece</label><select id="piece"></select></div>
+        <div class="row" role="group" aria-label="Nudge">
+          <button class="ghost small" type="button" data-nudge="-1,0" aria-label="Left">← Left</button>
+          <button class="ghost small" type="button" data-nudge="1,0" aria-label="Right">Right →</button>
+          <button class="ghost small" type="button" data-nudge="0,-1" aria-label="Up">↑ Up</button>
+          <button class="ghost small" type="button" data-nudge="0,1" aria-label="Down">Down ↓</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="viewer">
+      <div class="viewbar">
+        <div class="seg" role="group" aria-label="Show the home">
+          <button type="button" id="v-today" aria-pressed="false">Today</button>
+          <button type="button" id="v-plan" aria-pressed="true">With the plan</button>
+        </div>
+        <div class="seg" role="group" aria-label="View">
+          <button type="button" id="v-3d" aria-pressed="true">3D</button>
+          <button type="button" id="v-2d" aria-pressed="false">Floor plan</button>
+        </div>
+      </div>
+      <div class="stage view3d" id="stage"><canvas id="c3d" role="img" aria-label="The home in 3D with the wheelchair driving to the chosen place"></canvas></div>
+      <div class="plan2d" id="plan2d" hidden><canvas id="c2d" role="img" aria-label="Floor plan: where the chair can reach, its route and the goals"></canvas></div>
+      <div class="legend">
+        <span><i class="sw-go"></i>Chair can reach</span>
+        <span><i class="sw-turn"></i>Can also turn right round</span>
+        <span><i class="sw-stop"></i>In the way</span>
+        <span><i class="sw-fix"></i>Changed by the plan</span>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
