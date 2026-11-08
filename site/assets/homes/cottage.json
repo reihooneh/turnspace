@@ -1,0 +1,571 @@
+{
+  "name": "Weatherboard cottage",
+  "summary": "A 1920s-style cottage: a metre-wide hall, 720 mm bedroom and bathroom doors, a step at the front door and a small bathroom with a bath.",
+  "size": [
+    9.6,
+    8.0
+  ],
+  "start": {
+    "at": [
+      3.85,
+      7.25
+    ],
+    "heading": -90,
+    "name": "the front path"
+  },
+  "walls": [
+    {
+      "from": [
+        0.3,
+        0.3
+      ],
+      "to": [
+        9.3,
+        0.3
+      ],
+      "thick": 0.12
+    },
+    {
+      "from": [
+        0.3,
+        6.2
+      ],
+      "to": [
+        9.3,
+        6.2
+      ],
+      "thick": 0.12
+    },
+    {
+      "from": [
+        0.3,
+        0.3
+      ],
+      "to": [
+        0.3,
+        6.2
+      ],
+      "thick": 0.12
+    },
+    {
+      "from": [
+        9.3,
+        0.3
+      ],
+      "to": [
+        9.3,
+        6.2
+      ],
+      "thick": 0.12
+    },
+    {
+      "from": [
+        3.3,
+        0.3
+      ],
+      "to": [
+        3.3,
+        6.2
+      ],
+      "thick": 0.1
+    },
+    {
+      "from": [
+        4.4,
+        0.3
+      ],
+      "to": [
+        4.4,
+        6.2
+      ],
+      "thick": 0.1
+    },
+    {
+      "from": [
+        0.3,
+        3.5
+      ],
+      "to": [
+        3.3,
+        3.5
+      ],
+      "thick": 0.1
+    },
+    {
+      "from": [
+        4.4,
+        2.6
+      ],
+      "to": [
+        9.3,
+        2.6
+      ],
+      "thick": 0.1
+    },
+    {
+      "from": [
+        6.6,
+        0.3
+      ],
+      "to": [
+        6.6,
+        2.6
+      ],
+      "thick": 0.1
+    }
+  ],
+  "doors": [
+    {
+      "id": "front",
+      "name": "Front door",
+      "at": [
+        3.85,
+        6.2
+      ],
+      "leaf": 0.82,
+      "hinge": -1,
+      "swing": -1,
+      "mods": [
+        "swingclear",
+        "widen"
+      ]
+    },
+    {
+      "id": "bed1",
+      "name": "Bedroom door",
+      "at": [
+        3.3,
+        2.85
+      ],
+      "leaf": 0.72,
+      "hinge": 1,
+      "swing": -1,
+      "mods": [
+        "swingclear",
+        "remove",
+        "widen",
+        "cavity"
+      ]
+    },
+    {
+      "id": "living",
+      "name": "Living room door",
+      "at": [
+        3.3,
+        5.0
+      ],
+      "leaf": 0.82,
+      "hinge": 1,
+      "swing": -1,
+      "mods": [
+        "swingclear",
+        "remove",
+        "widen"
+      ]
+    },
+    {
+      "id": "bath",
+      "name": "Bathroom door",
+      "at": [
+        4.4,
+        1.9
+      ],
+      "leaf": 0.72,
+      "hinge": -1,
+      "swing": 1,
+      "mods": [
+        "swingclear",
+        "remove",
+        "widen",
+        "cavity"
+      ]
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen door",
+      "at": [
+        4.4,
+        4.6
+      ],
+      "leaf": 0.82,
+      "hinge": -1,
+      "swing": 1,
+      "mods": [
+        "swingclear",
+        "remove",
+        "widen"
+      ]
+    },
+    {
+      "id": "laundry",
+      "name": "Laundry door",
+      "at": [
+        8.0,
+        2.6
+      ],
+      "leaf": 0.72,
+      "hinge": -1,
+      "swing": -1,
+      "mods": [
+        "swingclear",
+        "remove"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "porch",
+      "name": "Front door step",
+      "rect": [
+        3.2,
+        6.28,
+        4.5,
+        6.45
+      ],
+      "height": 0.15,
+      "fix": "Build a ramp to the front door",
+      "cost": 2200
+    }
+  ],
+  "furniture": [
+    {
+      "id": "bed",
+      "name": "Double bed",
+      "rect": [
+        0.9,
+        0.36,
+        2.28,
+        2.39
+      ],
+      "height": 0.55,
+      "kind": "bed"
+    },
+    {
+      "id": "side-l",
+      "name": "Left bedside table",
+      "rect": [
+        0.4,
+        0.4,
+        0.85,
+        0.85
+      ],
+      "height": 0.6,
+      "kind": "cupboard"
+    },
+    {
+      "id": "side-r",
+      "name": "Right bedside table",
+      "rect": [
+        2.33,
+        0.4,
+        2.75,
+        0.82
+      ],
+      "height": 0.6,
+      "kind": "cupboard",
+      "fix": "Swap the right bedside table for a wall shelf",
+      "cost": 120
+    },
+    {
+      "id": "robe",
+      "name": "Wardrobe",
+      "rect": [
+        0.4,
+        2.85,
+        1.9,
+        3.44
+      ],
+      "height": 2.1,
+      "kind": "cupboard"
+    },
+    {
+      "id": "sofa",
+      "name": "Sofa",
+      "rect": [
+        0.38,
+        3.9,
+        1.3,
+        5.9
+      ],
+      "height": 0.8,
+      "kind": "sofa"
+    },
+    {
+      "id": "coffee",
+      "name": "Coffee table",
+      "rect": [
+        1.6,
+        4.4,
+        2.1,
+        5.3
+      ],
+      "height": 0.45,
+      "kind": "table",
+      "fix": "Replace the coffee table with a side table",
+      "cost": 150
+    },
+    {
+      "id": "armchair",
+      "name": "Armchair",
+      "rect": [
+        2.3,
+        5.25,
+        3.2,
+        6.14
+      ],
+      "height": 0.9,
+      "kind": "sofa",
+      "fix": "Move the armchair out of the living room",
+      "cost": 0
+    },
+    {
+      "id": "tv",
+      "name": "TV unit",
+      "rect": [
+        2.8,
+        3.62,
+        3.24,
+        4.4
+      ],
+      "height": 0.6,
+      "kind": "cupboard"
+    },
+    {
+      "id": "hall-table",
+      "name": "Hall table",
+      "rect": [
+        3.36,
+        2.2,
+        3.7,
+        3.2
+      ],
+      "height": 0.8,
+      "kind": "table",
+      "fix": "Move the hall table out of the hall",
+      "cost": 0
+    },
+    {
+      "id": "bath-tub",
+      "name": "Bath (shower over)",
+      "rect": [
+        4.46,
+        0.36,
+        6.11,
+        1.11
+      ],
+      "height": 0.55,
+      "kind": "bath"
+    },
+    {
+      "id": "toilet",
+      "name": "Toilet",
+      "rect": [
+        5.85,
+        1.35,
+        6.54,
+        1.75
+      ],
+      "height": 0.8,
+      "kind": "toilet"
+    },
+    {
+      "id": "vanity",
+      "name": "Vanity",
+      "rect": [
+        5.2,
+        2.04,
+        5.95,
+        2.54
+      ],
+      "height": 0.85,
+      "kind": "basin",
+      "fix": "Replace the vanity with a wall-hung basin",
+      "cost": 1400
+    },
+    {
+      "id": "tubs",
+      "name": "Laundry tub and washer",
+      "rect": [
+        7.0,
+        0.36,
+        9.24,
+        1.0
+      ],
+      "height": 0.9,
+      "kind": "bench"
+    },
+    {
+      "id": "basket",
+      "name": "Laundry basket",
+      "rect": [
+        6.7,
+        2.0,
+        7.2,
+        2.54
+      ],
+      "height": 0.5,
+      "kind": "plant",
+      "fix": "Keep the laundry basket on a shelf",
+      "cost": 60
+    },
+    {
+      "id": "bench-r",
+      "name": "Kitchen bench and sink",
+      "rect": [
+        8.64,
+        2.66,
+        9.24,
+        6.14
+      ],
+      "height": 0.9,
+      "kind": "bench"
+    },
+    {
+      "id": "bench-t",
+      "name": "Kitchen bench",
+      "rect": [
+        6.0,
+        2.66,
+        7.5,
+        3.26
+      ],
+      "height": 0.9,
+      "kind": "bench"
+    },
+    {
+      "id": "dining",
+      "name": "Dining table",
+      "rect": [
+        5.2,
+        4.6,
+        6.6,
+        5.5
+      ],
+      "height": 0.75,
+      "kind": "table",
+      "fix": "Swap to a drop-leaf dining table, folded",
+      "cost": 350
+    }
+  ],
+  "goals": [
+    {
+      "id": "inside",
+      "name": "Get inside",
+      "kind": "reach",
+      "rect": [
+        3.4,
+        4.4,
+        4.3,
+        6.0
+      ]
+    },
+    {
+      "id": "bedside",
+      "name": "Beside the bed",
+      "kind": "reach",
+      "rect": [
+        2.3,
+        0.6,
+        3.2,
+        2.3
+      ],
+      "facing": [
+        90,
+        -90
+      ]
+    },
+    {
+      "id": "sofa",
+      "name": "Beside the sofa",
+      "kind": "reach",
+      "rect": [
+        1.35,
+        3.9,
+        2.3,
+        5.9
+      ],
+      "facing": [
+        90,
+        -90
+      ]
+    },
+    {
+      "id": "toilet",
+      "name": "In front of the toilet",
+      "kind": "reach",
+      "rect": [
+        4.5,
+        1.2,
+        5.6,
+        2.3
+      ],
+      "facing": [
+        0
+      ]
+    },
+    {
+      "id": "basin",
+      "name": "At the bathroom basin",
+      "kind": "reach",
+      "rect": [
+        4.8,
+        1.15,
+        6.4,
+        1.9
+      ],
+      "facing": [
+        90
+      ]
+    },
+    {
+      "id": "turn-bath",
+      "name": "Turn round in the bathroom",
+      "kind": "turn",
+      "rect": [
+        4.46,
+        0.36,
+        6.54,
+        2.54
+      ]
+    },
+    {
+      "id": "sink",
+      "name": "At the kitchen sink",
+      "kind": "reach",
+      "rect": [
+        7.5,
+        3.8,
+        8.6,
+        5.4
+      ],
+      "facing": [
+        0
+      ]
+    },
+    {
+      "id": "turn-kitchen",
+      "name": "Turn round in the kitchen",
+      "kind": "turn",
+      "rect": [
+        4.46,
+        2.66,
+        9.24,
+        6.14
+      ]
+    },
+    {
+      "id": "laundry",
+      "name": "At the laundry tub",
+      "kind": "reach",
+      "rect": [
+        7.0,
+        1.05,
+        9.2,
+        2.3
+      ],
+      "facing": [
+        -90
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>How it works · Turnspace</title>
+  <meta name="description" content="Configuration space, minimum constraint removal and exact set cover: how Turnspace plans a wheelchair's moves through a home and finds the cheapest set of changes.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/method.js"></script>
+</head>
+<body class="page-method">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="mark" href="index.html" aria-label="Turnspace home">
+        <svg class="mark-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M26 16a10 10 0 1 1-4-8"/><path d="M23 3l-1 5.2 5 1.3"/><circle cx="16" cy="16" r="2.6"/></svg>
+        <span>Turnspace</span>
+      </a>
+      <nav class="nav" aria-label="Pages">
+        <a href="index.html">Home</a>
+        <a href="plan.html">Check a home</a>
+        <a href="turning.html">Why turns are hard</a>
+        <a href="method.html" aria-current="page">How it works</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+<div class="wrap narrow prose">
+  <h1>How it works</h1>
+  <p class="lede muted">Turnspace answers one question in two parts: where can this chair get to, and what is the least you'd need to change for it to get everywhere else? Here is how, and where its answers stop being reliable.</p>
+
+  <h2>1. The home and the chair</h2>
+  <p>A home is walls, doors, steps and furniture, each a rectangle on the floor plan. Doors become three pieces: the open leaf (about 40 mm of it sits in the opening), the door stop on the latch side (12 mm), and the stretch of wall that widening to a 920 mm door would cut away. Each change a person might make (swing-clear hinges, taking a door off, widening it, a cavity slider, a ramp, a wall-hung basin, moving a table out) removes a known set of those pieces, at a typical price.</p>
+  <p>The chair is a rectangle seen from above, footplates included, with a little extra on each side for hands on the wheels, and a <em>pivot</em>: the point it turns about. That point is what separates chairs. A manual chair turns about the middle of its back wheels; a mid-wheel-drive power chair about its middle; a front-wheel-drive chair about its front.</p>
+
+  <h2>2. Configuration space</h2>
+  <p>Where can the chair be? It depends which way it faces, so the planner works in configuration space: every combination of position and heading (Lozano-Pérez, 1983). The floor is split into 2.5 cm squares and the headings into 16 directions whose steps land exactly on the grid: 1 across and 0 down, 2 and 1, 1 and 1, and so on.</p>
+  <p>For one heading, the positions where the chair would touch an obstacle are the obstacle grown by the chair's shape turned that way and flipped: a <em>Minkowski sum</em>. Both shapes are convex, so the sum is the convex hull of every pair of corners added together, and it can be filled onto the grid row by row. Each grid cell stores which obstacles it touches as a 32-bit mask: one bit for each removable piece, and one for "never removable".</p>
+  <p>Turning on the spot gets its own 16 layers. The area a turning chair sweeps isn't convex, so it is covered by one convex piece per 2° of turn: the hull of the chair at both ends of the piece, with every corner pushed out by 1/cos(1°). Each corner then travels inside its piece, so a turn the planner allows is never one the real chair couldn't make. The cost is at most about 9 mm of extra caution.</p>
+
+  <h2>3. Regions</h2>
+  <p>The chair moves one lattice step forwards or backwards, or turns on the spot to the next heading. Poses that touch exactly the same obstacles and are joined by moves are merged into one region with a union-find. The cottage's 3.9 million poses become a few thousand regions, and the search runs on those.</p>
+
+  <h2>4. What has to go: minimum constraint removal</h2>
+  <p>"Which obstacles must be removed for the chair to get from A to B?" is the <em>minimum constraint removal</em> problem, and it is NP-hard in general (Hauser, 2014). Turnspace solves it exactly with a label-setting search. Each region keeps a list of obstacle sets: "you can get here if these are gone". A new set is kept only if no set already at the region is a subset of it, and it evicts any it is a subset of. So every region ends up holding all the minimal sets, and nothing else.</p>
+  <p>The difficulty shows up as the number of sets, which is capped. If a plan ever hit the cap, the page says so instead of claiming to be exact; neither example home comes close.</p>
+
+  <h2>5. The cheapest changes: exact set cover</h2>
+  <p>Each place you care about now has a list of minimal obstacle sets. Clearing one set takes some changes; the cheapest combination of changes that clears a set is a weighted set cover, solved exactly by branching on the lowest uncovered obstacle and remembering answers. The joint plan picks one set for every place so that the cover of their union is cheapest. A branch-and-bound search does it, using the cover of what's needed so far as a lower bound.</p>
+
+  <h2>6. Routes</h2>
+  <p>With the chosen changes, Dijkstra's algorithm runs over every pose: driving forwards costs its length, reversing half as much again, and turning costs in proportion to the angle. Backtracking along exact costs gives the route the 3D view drives.</p>
+
+  <h2>How it's tested</h2>
+  <ul>
+    <li><strong>Against geometry with a known answer.</strong> A doorway lets the chair through when it's 4 cm wider than the chair's footprint, and stops it when it's 4 cm narrower. A chair can turn right round in a square room 6 cm wider than its turning circle, and can't in one 4 cm narrower.</li>
+    <li><strong>Against brute force.</strong> For random small homes with removable boxes and overlapping changes, the planner's answer is compared with trying every combination of changes and running a plain search for each. The per-place cheapest cost, the joint cheapest cost and "reachable today" must all match exactly.</li>
+    <li><strong>The turning sweep.</strong> Every point on the edge of the chair, at every angle of a turn, must lie inside the sweep pieces, and a point 15 mm outside must not.</li>
+    <li><strong>The website.</strong> Every page is opened at phone, tablet and desktop sizes in a real browser, which checks for errors, sideways scrolling and text drawn on top of other text.</li>
+  </ul>
+
+  <h2>Where to be careful</h2>
+  <ul>
+    <li>Real chairs aren't rectangles, and people drive them with more finesse (and less) than a planner. Measure the actual chair, and add the space hands need.</li>
+    <li>Sixteen headings is a coarse set of angles: in a very tight spot, a route that needs an in-between angle may be missed. That errs towards "can't".</li>
+    <li>Steps are walls until a ramp removes them; slopes, door handles, the space to reach a door's handle and to pull it open, and the person's transfers aren't modelled.</li>
+    <li>Swing-clear hinges move the open door about 40 mm back beside the wall; that new spot isn't treated as taken.</li>
+    <li>Prices are typical Australian figures for comparing options, not quotes.</li>
+  </ul>
+
+  <h2>Standards worth knowing</h2>
+  <p>Accessibility standards set minimums for exactly this kind of question, for example clear door openings of 820 mm or more and corridors of 1000 mm in Australia's Livable Housing Design Standard, and larger ones in AS 1428.1 for public buildings. Turnspace doesn't check compliance; it checks one chair in one home, which can be stricter or more forgiving than a standard.</p>
+
+  <h2>References</h2>
+  <ul>
+    <li>T. Lozano-Pérez (1983). Spatial planning: a configuration space approach. <em>IEEE Transactions on Computers</em> C-32(2).</li>
+    <li>K. Hauser (2014). The minimum constraint removal problem with three robotics applications. <em>International Journal of Robotics Research</em> 33(1).</li>
+    <li>S. M. LaValle (2006). <em>Planning Algorithms</em>. Cambridge University Press: lattices, Minkowski sums and search.</li>
+  </ul>
+</div>
+  </main>
+  <footer class="foot">
+    <div class="foot-inner">
+      <p>Turnspace is open source (MIT). It runs entirely in your browser: no sign-in, no tracking, and plans you load never leave your device. It's a planning aid: check a real home with an occupational therapist and the chair you'll actually use.</p>
+      <p><a href="https://github.com/reihooneh/turnspace">Source code and tests on GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>

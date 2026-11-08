@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Turnspace · every wheelchair turn, checked before you renovate</title>
+  <meta name="description" content="Turnspace tries every position and angle a wheelchair could take in a home, shows where it gets stuck, and finds the cheapest set of changes (doors, steps, furniture) that gets it everywhere that matters.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/home.js"></script>
+</head>
+<body class="page-index">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="mark" href="index.html" aria-label="Turnspace home">
+        <svg class="mark-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M26 16a10 10 0 1 1-4-8"/><path d="M23 3l-1 5.2 5 1.3"/><circle cx="16" cy="16" r="2.6"/></svg>
+        <span>Turnspace</span>
+      </a>
+      <nav class="nav" aria-label="Pages">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="plan.html">Check a home</a>
+        <a href="turning.html">Why turns are hard</a>
+        <a href="method.html">How it works</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Wheelchair access, planned to the centimetre</p>
+      <h1>Every turn, checked before you renovate</h1>
+      <p class="lede">A doorway can be wide enough and still impossible to use, because the chair has to <em>turn</em> into it. Turnspace tries every position and angle a wheelchair could take in a home, shows where it gets stuck, and finds the cheapest set of changes that gets it everywhere that matters.</p>
+      <div class="actions">
+        <a class="button" href="plan.html">Check a home</a>
+        <a class="button ghost" href="turning.html">Why turns are hard</a>
+      </div>
+    </div>
+    <div class="stage" id="hero-stage">
+      <canvas id="hero" role="img" aria-label="A cottage in 3D, cut away at waist height, with a wheelchair driving from the front door to the bed"></canvas>
+      <div class="stage-caption" aria-hidden="true">
+        <span class="chip turn" id="cap-chair">Manual wheelchair</span>
+        <span class="chip fix" id="cap-plan">Planning…</span>
+      </div>
+    </div>
+  </div>
+
+  <section aria-labelledby="numbers">
+    <h2 id="numbers">The example cottage, worked out in your browser just now</h2>
+    <div class="stats">
+      <div class="stat"><b id="s-today">…</b>places a manual wheelchair can reach today, out of <span id="s-goals">…</span></div>
+      <div class="stat"><b id="s-cost">…</b>the least it costs to reach <span id="s-possible">…</span> of them: the exact cheapest set of changes</div>
+      <div class="stat"><b id="s-regions">…</b>regions of positions and angles searched, from <span id="s-poses">…</span> chair poses</div>
+      <div class="stat"><b id="s-time">…</b>to search them all, on this device, with nothing sent anywhere</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="story">
+    <h2 id="story">Door widths aren't the whole story</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>The turn</h3>
+        <p>A chair that fits through an 870 mm doorway head-on may not be able to swing into it from a one-metre hallway. What matters is the whole movement, not the narrowest point.</p>
+      </div>
+      <div class="card">
+        <h3>The door itself</h3>
+        <p>An open door takes about 40 mm of its own opening, and the stop another 12. Swing-clear hinges or taking the door off can be worth more than knocking out the frame, at a tenth of the price.</p>
+      </div>
+      <div class="card">
+        <h3>The chair</h3>
+        <p>A mid-wheel-drive chair turns about its middle; a manual chair about its back wheels, so its footplates swing wide. The same home can be fine for one and closed to the other.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How it answers</h2>
+    <ol class="steps">
+      <li><h3>Every pose</h3><p>The floor is split into 2.5 cm squares and 16 headings. For each pose, Turnspace works out exactly what the chair would touch, walls apart from things you could change.</p></li>
+      <li><h3>What's in the way</h3><p>It searches outwards from the front door, keeping track of which removable things each route passes through, and keeps only the routes that need the fewest.</p></li>
+      <li><h3>The cheapest fix</h3><p>From those, it picks the cheapest combination of changes that opens a route to every place you care about. It's exact, and the tests check it against trying every combination.</p></li>
+    </ol>
+  </section>
+
+  <section class="narrow">
+    <p class="quote">Turnspace is a planning aid, not an assessment. Measure the real chair and the real home, and talk it through with an occupational therapist before you build anything.</p>
+  </section>
+</div>
+  </main>
+  <footer class="foot">
+    <div class="foot-inner">
+      <p>Turnspace is open source (MIT). It runs entirely in your browser: no sign-in, no tracking, and plans you load never leave your device. It's a planning aid: check a real home with an occupational therapist and the chair you'll actually use.</p>
+      <p><a href="https://github.com/reihooneh/turnspace">Source code and tests on GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>
