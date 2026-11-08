@@ -1,0 +1,21 @@
+{
+  "name": "turnspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plans a wheelchair's every turn through a home and finds the cheapest set of changes (doors, steps, furniture) that lets it reach every place that matters",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "make wasm && node scripts/build.mjs",
+    "test:core": "make test-core",
+    "test": "node --test --test-concurrency=1 tests/engine/*.test.mjs",
+    "test:web": "node --test --test-concurrency=1 tests/web/*.test.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "5.3.0",
+    "@fontsource/atkinson-hyperlegible": "5.3.0",
+    "playwright": "1.63.0",
+    "three": "0.186.1"
+  }
+}
