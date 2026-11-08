@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Least privilege: jobs can read the code and nothing else unless they say so.
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Zig compiler, the pinned packages and the test browser
+        run: |
+          python -m pip install ziglang==0.14.1
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Zig formatting
+        run: make lint ZIG="python -m ziglang"
+      - name: Core tests (geometry with known answers, and the search against brute force)
+        run: make test-core ZIG="python -m ziglang"
+      - name: Rebuild the WebAssembly and the site, and check the committed pages match
+        run: |
+          make -B wasm ZIG="python -m ziglang"
+          node scripts/build.mjs
+          git diff --exit-code -- site ':!site/assets/turnspace.wasm'
+      - name: Home model and WebAssembly tests
+        run: npm test
+      - name: Browser tests at phone, tablet and desktop sizes
+        run: npm run test:web
+      - name: Audit dependencies
+        run: npm audit --audit-level=moderate
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Publish only the built site folder
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
